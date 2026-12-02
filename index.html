@@ -27,9 +27,16 @@ p{max-width:64ch;color:var(--muted)}
 .hero p:not(.eyebrow){max-width:42ch}
 .button{display:inline-block;background:var(--accent);color:#281413;text-decoration:none;padding:.7rem 1.15rem;font-weight:650;margin-top:.5rem}
 section{padding:clamp(2.75rem,6vw,5rem) 0}
-.featured{background:#322022;border-left:3px solid var(--accent);padding:1.25rem clamp(1rem,4vw,2rem);margin:1.75rem 0 2.5rem}
-.featured .list{margin-top:1rem}
-.featured .list li:last-child{border-bottom:0}
+.collection{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(1.25rem,4vw,3rem);align-items:start;background:#2d1d1f;border:1px solid var(--line);padding:clamp(1rem,4vw,2.5rem);margin:2rem 0}
+.player{display:block;width:100%;aspect-ratio:16/9;border:0;background:#130e0f}
+.recording h3{margin:.85rem 0 .5rem;line-height:1.2}
+.recording p{margin:.35rem 0}
+.tracklist{margin:1rem 0;padding-left:1.45rem}
+.tracklist li{padding:.35rem 0 .35rem .3rem;border-bottom:1px solid var(--line)}
+.tracklist li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+.secondary{display:grid;grid-template-columns:minmax(0,26rem) 1fr;gap:1.25rem 2rem;align-items:center;margin-bottom:2.75rem}
+.lyric{border-left:2px solid var(--line);padding-left:.85rem;margin:.65rem 0;color:var(--ink);font-family:Georgia,serif;font-style:italic}
+@media(max-width:48rem){.collection,.secondary{grid-template-columns:1fr}}
 .list{list-style:none;margin:2rem 0 0;padding:0;border-top:1px solid var(--line)}
 .list li{display:grid;grid-template-columns:1fr auto;gap:.75rem 2rem;align-items:center;padding:1.5rem 0;border-bottom:1px solid var(--line)}
 .list p{margin:.45rem 0 0}
@@ -44,7 +51,7 @@ footer p{margin:0}
 <header>
 <nav class="wrap" aria-label="Navegação principal">
 <a class="brand" href="#inicio">Tranca-Rua das Almas</a>
-<div><a href="#pontos">Pontos</a><a href="#sobre">Sobre</a></div>
+<div><a href="#pontos">Pontos</a><a href="#letras">Letras</a><a href="#sobre">Sobre</a></div>
 </nav>
 </header>
 <main id="inicio">
@@ -57,18 +64,41 @@ footer p{margin:0}
 <section class="wrap" id="pontos" aria-labelledby="titulo-pontos">
 <h2 id="titulo-pontos">Seleção de pontos</h2>
 <p>As letras e melodias podem variar de terreiro para terreiro.</p>
-<div class="featured">
-<h3>Gravações em destaque</h3>
-<ul class="list">
-<li><span>Primeira gravação</span><a class="listen" href="https://www.youtube.com/watch?v=8wV_PAgE5mM" aria-label="Abrir a primeira gravação no YouTube">Ouvir no YouTube</a></li>
-<li><span>Segunda gravação</span><a class="listen" href="https://www.youtube.com/watch?v=M3fUv2zBQzA" aria-label="Abrir a segunda gravação no YouTube">Ouvir no YouTube</a></li>
-</ul>
+<article class="collection" aria-labelledby="luz-do-alem">
+<div class="recording">
+<iframe class="player" src="https://www.youtube-nocookie.com/embed/M3fUv2zBQzA" title="Pontos de Exu Tranca Rua, canal Luz Do Além" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<h3 id="luz-do-alem">Ponto de Exu Tranca Rua — Quando o sol aqui não mais brilhar / Eu amei alguém / Coroa Linda</h3>
+<p>Luz Do Além</p>
+<p><a href="https://www.youtube.com/watch?v=M3fUv2zBQzA">Abrir no YouTube</a></p>
 </div>
+<div id="letras">
+<h3>Letras da coletânea</h3>
+<p>Na descrição do vídeo, selecione <strong>Mostrar mais</strong> para ler as sete letras.</p>
+<ol class="tracklist">
+<li>Quando o sol aqui não mais brilhar <small>(Marcelo Varanda)</small></li>
+<li>Eu amei alguém</li>
+<li>Coroa Linda</li>
+<li>Ô Luar</li>
+<li>Seu Tranca-Ruas me cobre com sua capa</li>
+<li>Tranca-Rua de Embaré</li>
+<li>O Sino da Igrejinha</li>
+</ol>
+<p><a class="button" href="https://www.youtube.com/watch?v=M3fUv2zBQzA">Consultar as sete letras</a></p>
+</div>
+</article>
+<article class="secondary" aria-labelledby="mae-rosana">
+<iframe class="player" src="https://www.youtube-nocookie.com/embed/8wV_PAgE5mM" title="Os melhores Pontos de Exu Tranca ruas" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<div class="recording">
+<h3 id="mae-rosana">Os melhores Pontos de Exu Tranca ruas. 🎩</h3>
+<p>Mãe Rosana de Iansã</p>
+<p><a href="https://www.youtube.com/watch?v=8wV_PAgE5mM">Abrir no YouTube</a></p>
+</div>
+</article>
 <h3>Outros registros</h3>
 <ul class="list">
-<li><div><h3>O Sino da Igrejinha</h3><p>O toque do sino e o canto do galo marcam a chegada da meia-noite. Gravação do canal Pontos dos Orixás.</p></div><a class="listen" href="https://www.youtube.com/watch?v=81eAvqejLRA" aria-label="Ouvir O Sino da Igrejinha no YouTube">Ouvir ponto</a></li>
+<li><div><h3>O Sino da Igrejinha</h3><p>Gravação do canal Pontos dos Orixás.</p><blockquote class="lyric">Deu meia-noite, o galo já cantou</blockquote><a href="https://tefilhosdomar.blogspot.com/p/pontos-cantados-exu.html#:~:text=O%20sino%20da%20igrejinha">Consultar letra na Tenda Filhos do Mar</a></div><a class="listen" href="https://www.youtube.com/watch?v=81eAvqejLRA" aria-label="Ouvir O Sino da Igrejinha no YouTube">Ouvir ponto</a></li>
 <li><div><h3>Eu Vi um Homem na Porteira Santa</h3><p>O ponto apresenta a figura do guardião no trabalho à porteira. Trecho da coletânea aos 27 min e 9 s.</p></div><a class="listen" href="https://www.youtube.com/watch?v=hsHeNwT-aSA&amp;t=1629s" aria-label="Ouvir Eu Vi um Homem na Porteira Santa no YouTube">Ouvir ponto</a></li>
-<li><div><h3>Chamei no Cruzeiro</h3><p>O canto chama Tranca-Rua das Almas e traz referências ao cruzeiro, à encruzilhada e ao cemitério. Registro da Tenda Espírita Filhos do Mar.</p></div><a class="listen" href="https://tefilhosdomar.blogspot.com/p/pontos-cantados-exu.html#:~:text=Chamei%20no%20cruzeiro" aria-label="Ler Chamei no Cruzeiro no site da Tenda Espírita Filhos do Mar">Consultar letra</a></li>
+<li><div><h3>Chamei no Cruzeiro</h3><p>O canto chama Tranca-Rua das Almas e traz referências ao cruzeiro, à encruzilhada e ao cemitério. Registro da Tenda Espírita Filhos do Mar.</p><blockquote class="lyric">Chamei no cruzeiro, chamei</blockquote></div><a class="listen" href="https://tefilhosdomar.blogspot.com/p/pontos-cantados-exu.html#:~:text=Chamei%20no%20cruzeiro" aria-label="Ler Chamei no Cruzeiro no site da Tenda Espírita Filhos do Mar">Consultar letra</a></li>
 </ul>
 </section>
 <section class="about" id="sobre" aria-labelledby="titulo-sobre"><div class="wrap">
